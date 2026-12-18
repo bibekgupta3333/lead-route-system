@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "strict": true,
+    "noEmitOnError": true,
+    "useDefineForClassFields": true,
+    "rootDir": "src",
+    "outDir": "../../force-app/main/default/lwc/leadDashboard"
+  },
+  "include": ["src/**/*.ts"]
+}

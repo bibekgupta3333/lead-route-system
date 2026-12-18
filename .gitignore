@@ -1,0 +1,9 @@
+node_modules/
+.sf/
+.sfdx/
+.build/
+.env*
+*.log
+.DS_Store
+coverage/
+force-app/main/default/lwc/leadDashboard/*.js

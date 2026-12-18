@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>One representative per country and rotation slot. Create one rule per country and representative pair.</description>
+    <label>Routing Rule</label>
+    <nameField>
+        <label>Routing Rule Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Routing Rules</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

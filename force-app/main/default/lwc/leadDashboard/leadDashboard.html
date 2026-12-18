@@ -1,0 +1,68 @@
+<template>
+  <section aria-label="LeadRoute" aria-busy={loading}>
+    <header>
+      <lightning-icon icon-name="standard:lead" size="medium"></lightning-icon>
+      <div>
+        <p>Salesforce CRM</p>
+        <h2>LeadRoute</h2>
+      </div>
+      <lightning-button-icon
+        icon-name="utility:refresh"
+        alternative-text="Refresh lead assignments"
+        disabled={loading}
+        onclick={refresh}
+      ></lightning-button-icon>
+    </header>
+    <template lwc:if={loading}>
+      <lightning-spinner alternative-text="Loading leads" size="small"></lightning-spinner>
+    </template>
+    <p lwc:if={failed} role="alert">
+      Couldn’t load assignments. Check your Lead access and refresh.
+    </p>
+    <template lwc:elseif={snapshot}>
+      <dl>
+        <div>
+          <dt>Total leads</dt>
+          <dd>
+            <lightning-formatted-number value={snapshot.total}></lightning-formatted-number>
+          </dd>
+        </div>
+        <div>
+          <dt>Assigned</dt>
+          <dd>
+            <lightning-formatted-number value={snapshot.assigned}></lightning-formatted-number>
+          </dd>
+        </div>
+        <div>
+          <dt>Duplicates</dt>
+          <dd>
+            <lightning-formatted-number value={snapshot.duplicates}></lightning-formatted-number>
+          </dd>
+        </div>
+      </dl>
+      <h3>Lead assignments</h3>
+      <p>Latest 20 leads · Assigned includes matched and routed leads.</p>
+      <div lwc:if={rows.length} class="records">
+        <table aria-label="Recent lead assignments">
+          <thead>
+            <tr>
+              <th scope="col">Company</th>
+              <th scope="col">Owner</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr for:each={rows} for:item="row" key={row.id}>
+              <th scope="row">{row.company}</th>
+              <td>{row.owner}</td>
+              <td><span class={row.badge}>{row.status}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p lwc:else class="empty">
+        No leads to display. Create a lead and refresh to see its assignment.
+      </p>
+    </template>
+  </section>
+</template>

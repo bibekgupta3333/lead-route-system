@@ -1,0 +1,6 @@
+{
+  "packageDirectories": [{ "path": "force-app", "default": true }],
+  "name": "LeadRoute",
+  "sourceApiVersion": "64.0",
+  "sfdcLoginUrl": "https://login.salesforce.com"
+}
