@@ -2,7 +2,10 @@
 
 LeadRoute accepts inquiries through an Express 5 API or directly in Salesforce. PostgreSQL buffers API submissions. A TypeScript worker delivers them to Salesforce, where one Apex trigger owns account matching, rotation and queue fallback. A Lightning dashboard shows the results.
 
-[Watch the LeadRoute demo on YouTube](https://youtu.be/cbxRQPeecLY)
+[![Watch the LeadRoute walkthrough on YouTube](https://img.youtube.com/vi/cbxRQPeecLY/maxresdefault.jpg)](https://youtu.be/cbxRQPeecLY)
+
+▶ **[Watch the walkthrough on YouTube](https://youtu.be/cbxRQPeecLY)** to see how Salesforce assigns leads,
+flags duplicate emails and queues unmatched inquiries. Then follow a website submission from Express to the Apex trigger.
 
 ## Dashboard
 
