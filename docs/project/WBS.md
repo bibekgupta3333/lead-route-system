@@ -22,7 +22,8 @@ Checked items describe implemented source or completed local work. Org verificat
 - [x] Write Apex service and controller tests.
 - [x] Deploy with local Apex tests, inspect coverage and run the 200-lead rollback exercise.
 - [x] Deploy the dashboard tab and verify all five outcomes in a rolled-back transaction.
-- [ ] Confirm the dashboard visually and verify the Canada retry with persistent demo records.
+- [x] Verify dashboard filters, record links, list navigation and layout on desktop and narrow screens.
+- [ ] Verify the Canada retry with persistent demo records.
 
 ## External intake
 

@@ -1,68 +1,153 @@
 <template>
   <section aria-label="LeadRoute" aria-busy={loading}>
     <header>
-      <lightning-icon icon-name="standard:lead" size="medium"></lightning-icon>
-      <div>
-        <p>Salesforce CRM</p>
-        <h2>LeadRoute</h2>
+      <div class="brand">
+        <span class="mark"
+          ><lightning-icon icon-name="utility:lead" variant="inverse" size="small"></lightning-icon
+        ></span>
+        <div>
+          <h2>LeadRoute</h2>
+          <p lwc:if={updated}>
+            <span>Updated</span>
+            <lightning-formatted-date-time
+              value={updated}
+              hour="numeric"
+              minute="2-digit"
+            ></lightning-formatted-date-time>
+          </p>
+        </div>
       </div>
-      <lightning-button-icon
-        icon-name="utility:refresh"
-        alternative-text="Refresh lead assignments"
-        disabled={loading}
-        onclick={refresh}
-      ></lightning-button-icon>
+      <div class="actions">
+        <lightning-button-icon
+          icon-name="utility:refresh"
+          alternative-text="Refresh assignments"
+          title="Refresh assignments"
+          onclick={refresh}
+          disabled={loading}
+        ></lightning-button-icon>
+        <lightning-button
+          lwc:if={canCreate}
+          label="New Lead"
+          icon-name="utility:add"
+          variant="brand"
+          onclick={newLead}
+        ></lightning-button>
+      </div>
     </header>
-    <template lwc:if={loading}>
-      <lightning-spinner alternative-text="Loading leads" size="small"></lightning-spinner>
-    </template>
-    <p lwc:if={failed} role="alert">
-      Couldn’t load assignments. Check your Lead access and refresh.
-    </p>
-    <template lwc:elseif={snapshot}>
-      <dl>
-        <div>
-          <dt>Total leads</dt>
-          <dd>
-            <lightning-formatted-number value={snapshot.total}></lightning-formatted-number>
-          </dd>
-        </div>
-        <div>
-          <dt>Assigned</dt>
-          <dd>
-            <lightning-formatted-number value={snapshot.assigned}></lightning-formatted-number>
-          </dd>
-        </div>
-        <div>
-          <dt>Duplicates</dt>
-          <dd>
-            <lightning-formatted-number value={snapshot.duplicates}></lightning-formatted-number>
-          </dd>
-        </div>
-      </dl>
-      <h3>Lead assignments</h3>
-      <p>Latest 20 leads · Assigned includes matched and routed leads.</p>
-      <div lwc:if={rows.length} class="records">
-        <table aria-label="Recent lead assignments">
-          <thead>
-            <tr>
-              <th scope="col">Company</th>
-              <th scope="col">Owner</th>
-              <th scope="col">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr for:each={rows} for:item="row" key={row.id}>
-              <th scope="row">{row.company}</th>
-              <td>{row.owner}</td>
-              <td><span class={row.badge}>{row.status}</span></td>
-            </tr>
-          </tbody>
-        </table>
+    <div lwc:if={failed} role="alert" class="alert">
+      Unable to load leads. Check your access or try again.
+      <button onclick={retry} class="link">Retry</button>
+    </div>
+    <template lwc:if={snapshot}>
+      <div class="metrics" role="group" aria-label="Filter lead assignments">
+        <button
+          for:each={metrics}
+          for:item="metric"
+          key={metric.key}
+          data-filter={metric.key}
+          class={metric.styleClass}
+          aria-pressed={metric.selected}
+          onclick={selectMetric}
+          disabled={loading}
+        >
+          <span class="label"
+            >{metric.label}<span class="symbol"
+              ><lightning-icon icon-name={metric.icon} size="x-small"></lightning-icon></span
+          ></span>
+          <strong
+            ><lightning-formatted-number value={metric.count}></lightning-formatted-number
+          ></strong>
+          <span class="hint">{metric.hint}</span>
+        </button>
       </div>
-      <p lwc:else class="empty">
-        No leads to display. Create a lead and refresh to see its assignment.
-      </p>
+      <div class="panel">
+        <div class="toolbar">
+          <h3>Lead assignments</h3>
+          <div class="controls">
+            <lightning-combobox
+              label="Filter by routing status"
+              variant="label-hidden"
+              value={filter}
+              options={options}
+              onchange={changeFilter}
+              disabled={loading}
+            ></lightning-combobox>
+            <a lwc:if={listUrl} href={listUrl} onclick={allLeads}
+              >Open Leads <span aria-hidden="true">↗</span></a
+            >
+            <button lwc:else class="link" onclick={allLeads}>Open Leads</button>
+          </div>
+        </div>
+        <template lwc:if={rows.length}>
+          <table aria-label="Lead assignments, newest first">
+            <thead>
+              <tr>
+                <th scope="col">Lead</th>
+                <th scope="col">Company</th>
+                <th scope="col">Country</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Status</th>
+                <th scope="col" aria-sort="descending">Created ↓</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr for:each={rows} for:item="row" key={row.id}>
+                <th scope="row" class="name">
+                  <a lwc:if={row.href} href={row.href} data-id={row.id} onclick={openLead}
+                    >{row.name}</a
+                  >
+                  <button lwc:else class="link" data-id={row.id} onclick={openLead}>
+                    {row.name}
+                  </button>
+                </th>
+                <td class="company">{row.company}</td>
+                <td class="country">{row.country}</td>
+                <td class="owner">
+                  <span class="mobile">Owner</span>
+                  <a
+                    lwc:if={row.ownerHref}
+                    href={row.ownerHref}
+                    data-id={row.ownerId}
+                    onclick={openOwner}
+                    >{row.owner}</a
+                  >
+                  <span lwc:else>{row.owner}</span>
+                </td>
+                <td class="status"><span class={row.badge}>{row.status}</span></td>
+                <td class="date">
+                  <span class="mobile">Created</span>
+                  <lightning-formatted-date-time
+                    value={row.created}
+                    year="numeric"
+                    month="short"
+                    day="numeric"
+                  ></lightning-formatted-date-time>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </template>
+        <div lwc:else class="empty">
+          <template lwc:if={filtered}
+            >No leads match this filter.
+            <button class="link" onclick={clearFilter}>Show all leads</button></template
+          >
+          <template lwc:else>No leads to display. Refresh after a lead is created.</template>
+        </div>
+        <footer>
+          <span role="status" aria-live="polite">{resultText}</span>
+          <nav aria-label="Assignment pages">
+            <button onclick={previousPage} disabled={previousDisabled}>Previous</button>
+            <span>Page {pageNumber}</span>
+            <button onclick={nextPage} disabled={nextDisabled}>Next</button>
+          </nav>
+        </footer>
+      </div>
     </template>
+    <lightning-spinner
+      lwc:if={loading}
+      alternative-text="Loading assignments"
+      size="small"
+    ></lightning-spinner>
   </section>
 </template>

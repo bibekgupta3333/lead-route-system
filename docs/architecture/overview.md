@@ -22,8 +22,8 @@ flowchart LR
 
 Open [LeadTrigger](../../apps/salesforce/force-app/main/default/triggers/LeadTrigger.trigger). The before-insert event supplies a mutable list. [LeadRoutingService](../../apps/salesforce/force-app/main/default/classes/LeadRoutingService.cls) changes those records in memory. Salesforce saves them as part of the original insert. Updating rotation state takes one separate bulk write when a rule is used.
 
-The routing services need org-wide visibility for matching. They run without sharing and expose no Lightning methods. The dashboard controller uses sharing and user-mode queries so each viewer sees only accessible data. It returns totals and the latest 20 rows without returning email addresses.
+The routing services need org-wide visibility for matching. They run without sharing and expose no Lightning methods. The dashboard controller uses sharing and user-mode queries so each viewer sees only accessible data. It returns totals and 20 rows per page in descending creation order without returning email addresses.
 
 ## Deployment boundary
 
-The npm workspace builds JavaScript into the Salesforce source directory. The CLI deploys that directory as one unit. The dashboard calls Apex on load and manual refresh. Direct CRM entry works independently of the API. External intake uses two processes built from the same Dockerfile. Only the worker receives Salesforce credentials. Only the API receives the intake key. See the [intake contract](../guides/intake.md).
+The npm workspace builds JavaScript into the Salesforce source directory. The CLI deploys that directory as one unit. The dashboard calls Apex on load, refresh, filter changes and pagination. Direct CRM entry works independently of the API. External intake uses two processes built from the same Dockerfile. Only the worker receives Salesforce credentials. Only the API receives the intake key. See the [intake contract](../guides/intake.md).

@@ -2,6 +2,8 @@
 
 ## Guides
 
+- [Dashboard wireframes and navigation](guides/dashboard.md) shows how to find unassigned leads and open the right record.
+
 - [Salesforce setup and routing lab](guides/salesforce.md) covers deployment, dashboard activation and sample data.
 - [External intake](guides/intake.md) covers API requests, worker configuration and recovery.
 - [Capacity experiment](guides/capacity.md) defines the workload, measurements and limits.

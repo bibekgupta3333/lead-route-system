@@ -9,13 +9,17 @@ test('maps a queue owner and status without mutating the lead', () => {
     Owner: { Name: 'Default Sales' },
     Routing_Status__c: 'Queued',
   });
-  assert.deepEqual(assignmentRow(record), {
-    id: '1',
-    company: 'Example',
-    owner: 'Default Sales',
-    status: 'Queued',
-    badge: 'badge queued',
-  });
+  const { id, company, owner, status, badge } = assignmentRow(record);
+  assert.deepEqual(
+    { id, company, owner, status, badge },
+    {
+      id: '1',
+      company: 'Example',
+      owner: 'Default Sales',
+      status: 'Queued',
+      badge: 'badge queued',
+    },
+  );
 });
 
 test('handles leads predating routing without inventing an assignment', () => {
