@@ -2,6 +2,11 @@
 
 ```mermaid
 flowchart LR
+    Site[Trusted website backend] --> API[Express API]
+    API -->|Save before 202| Jobs[(PostgreSQL)]
+    Jobs -->|Lease| Worker[TypeScript worker]
+    Worker -->|REST with external ID| Entry
+    CRMUser[CRM user] --> Entry
     Entry[Lead insert] --> Trigger[LeadTrigger]
     Trigger --> Service[LeadRoutingService]
     Service -->|Read| CRM[Lead, Account and User]
@@ -21,4 +26,4 @@ The routing services need org-wide visibility for matching. They run without sha
 
 ## Deployment boundary
 
-The npm workspace builds JavaScript into the Salesforce source directory. The CLI deploys that directory as one unit. The dashboard calls Apex on load and manual refresh. No application server or background polling is required.
+The npm workspace builds JavaScript into the Salesforce source directory. The CLI deploys that directory as one unit. The dashboard calls Apex on load and manual refresh. Direct CRM entry works independently of the API. External intake uses two processes built from the same Dockerfile. Only the worker receives Salesforce credentials. Only the API receives the intake key. See the [intake contract](intake.md).

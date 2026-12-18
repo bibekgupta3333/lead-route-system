@@ -4,9 +4,11 @@
 
 Work from the monorepo root. Salesforce reads `force-app/main/default/`. Place Apex services and their tests in `classes/`, the Lead trigger in `triggers/`, and dashboard markup and styles in `lwc/leadDashboard/`. Edit dashboard TypeScript under `packages/dashboard/src/`. The build generates ignored JavaScript beside the template. Keep repeatable learning exercises in `scripts/apex/`.
 
+Keep HTTP and worker code in `packages/api/src/`. Share the typed job contract. Preserve Salesforce ownership of routing and keep intake keys server-side. Add `*.test.ts` cases for error paths and retries.
+
 ## Development and testing
 
-Use Node 24.18.x and Java 17. Run `npm ci` after checkout. Run `npm run format` before `npm run check`. Checks build TypeScript, run Node tests, parse Apex, compile the LWC, validate XML and convert Salesforce source. They cannot verify org behavior.
+Use Node 24.18.x and Java 17. Run `npm ci` after checkout. Run `npm run format` before `npm run check`. Checks build TypeScript, run Node tests, parse Apex, compile the LWC, validate XML and convert Salesforce source. Run `npm run setup` then `docker compose run --build --rm verify` for PostgreSQL tests. Verify org behavior separately.
 
 In a fresh authenticated Developer Edition org, run `npm run deploy -- --target-org leadroute`, then `npm run test:apex -- --target-org leadroute`. Inspect coverage and run the rollback exercise in the [README](README.md). Cover new routing branches and keep the 200-record governor limit test passing.
 

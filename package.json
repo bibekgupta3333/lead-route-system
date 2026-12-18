@@ -9,13 +9,15 @@
     "node": "^24.18.0"
   },
   "scripts": {
-    "build": "tsc -p packages/dashboard",
-    "test": "npm run build && node --test packages/dashboard/test/*.test.mjs",
+    "build": "tsc -p packages/dashboard && npm run build -w @leadroute/api",
+    "test": "npm run build && node --test packages/dashboard/test/*.test.mjs && npm test -w @leadroute/api",
     "lint": "prettier --check . && node scripts/validate.mjs",
     "format": "prettier --write .",
     "check": "npm test && npm run lint && sf project convert source --root-dir force-app --output-dir .build/mdapi",
-    "deploy": "npm run build && sf project deploy start --source-dir force-app --test-level RunLocalTests --wait 20",
-    "test:apex": "sf apex run test --test-level RunLocalTests --code-coverage --result-format human --wait 15"
+    "deploy": "tsc -p packages/dashboard && sf project deploy start --source-dir force-app --test-level RunLocalTests --wait 20",
+    "test:apex": "sf apex run test --test-level RunLocalTests --code-coverage --result-format human --wait 15",
+    "start:api": "npm run build -w @leadroute/api && npm start -w @leadroute/api",
+    "setup": "node scripts/setup.mjs"
   },
   "devDependencies": {
     "@lwc/compiler": "^8.28.2",

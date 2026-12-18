@@ -2,6 +2,9 @@
 
 | Layer           | Choice                                                                               | Where to start                 |
 | --------------- | ------------------------------------------------------------------------------------ | ------------------------------ |
+| Intake          | Node 24, Express 5, Zod 4, Helmet, Pino                                              | packages/api/src/server.ts     |
+| Delivery        | PostgreSQL 17, pg, native fetch                                                      | packages/api/src/worker.ts     |
+| Integration     | Docker Compose, Supertest, node:test                                                 | compose.yaml                   |
 | Runtime         | Salesforce Developer Edition, metadata API 64.0                                      | sfdx-project.json              |
 | Events and jobs | Apex trigger and Queueable Apex                                                      | LeadTrigger and LeadRoutingJob |
 | Storage         | Salesforce objects, SOQL and bulk DML                                                | force-app/main/default/objects |

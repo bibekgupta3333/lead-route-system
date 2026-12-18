@@ -1,6 +1,19 @@
 # LeadRoute
 
-Follow an inquiry from a Salesforce Lead insert through account matching, country rotation and queue fallback. Open the Lightning dashboard to inspect the result. Everything runs in Salesforce. Node builds and tests the TypeScript locally.
+LeadRoute accepts inquiries through an Express 5 API or directly in Salesforce. PostgreSQL buffers API submissions. A TypeScript worker delivers them to Salesforce, where one Apex trigger owns account matching, rotation and queue fallback. A Lightning dashboard shows the results.
+
+## Start the intake service
+
+Use Node 24.18 and Docker Compose v2 from the repository root.
+
+```sh
+npm run setup
+docker compose up --build --wait api
+curl -fsS http://127.0.0.1:3100/ready
+docker compose run --build --rm verify
+```
+
+Setup generates local secrets in an ignored `.env` and preserves an existing file. The default stack accepts durable jobs without Salesforce credentials. Jobs remain pending until you enable delivery. Follow the [API walkthrough](docs/intake.md) to submit a lead, inspect its status and connect the worker. See the [capacity experiment](docs/capacity.md) for the 10,000-user scenario and the [delivery decision](docs/adr/0002-intake.md) for failure handling.
 
 ## Start in a fresh Developer Edition org
 

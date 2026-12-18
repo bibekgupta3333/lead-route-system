@@ -7,3 +7,5 @@ node_modules/
 .DS_Store
 coverage/
 force-app/main/default/lwc/leadDashboard/*.js
+
+packages/api/dist/

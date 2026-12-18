@@ -22,3 +22,11 @@ Checked items describe implemented source or completed local work. Org verificat
 - [x] Write Apex service and controller tests.
 - [ ] Deploy with local Apex tests, inspect coverage and run the 200-lead rollback exercise.
 - [ ] Activate the dashboard, confirm outcomes and verify the Canada retry.
+
+## External intake
+
+- [x] Implement Express intake, durable idempotency and worker retries.
+- [x] Verify the Compose stack with PostgreSQL and mock Salesforce responses.
+- [x] Benchmark 10,000 synthetic submissions in isolation.
+- [ ] Verify ownership and duplicate recovery with a real Salesforce integration user.
+- [ ] Validate sustained mixed traffic, org quotas and recovery under realistic deployment limits.

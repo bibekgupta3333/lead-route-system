@@ -21,3 +21,9 @@ FROM Lead
 ORDER BY CreatedDate DESC, Id DESC
 LIMIT 20
 ```
+
+## External intake
+
+[PostgreSQL migration](../packages/api/sql/001.sql) defines one row per accepted request in `lead_jobs`. The UUID primary key becomes the unique external ID `Lead.Intake_Id__c`. Manual Salesforce leads can leave it blank. An independent unique digest of the client key protects against duplicate submissions. The payload digest detects conflicting reuse.
+
+The partial index orders due work by availability and ID. Pending rows contain contact details. Processing rows use the same time column as a lease deadline. Terminal updates erase the JSON payload. Digests, UUIDs and job outcomes remain for replay detection. Define retention for those identifiers and backups before onboarding real leads.

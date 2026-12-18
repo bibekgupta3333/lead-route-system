@@ -1,0 +1,11 @@
+**
+!package*.json
+!packages/
+!packages/dashboard/
+!packages/dashboard/package.json
+!packages/api/
+!packages/api/package.json
+!packages/api/tsconfig.json
+!packages/api/src/**
+!packages/api/test/**
+!packages/api/sql/**
