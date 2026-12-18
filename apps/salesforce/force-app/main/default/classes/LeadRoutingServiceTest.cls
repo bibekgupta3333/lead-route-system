@@ -12,7 +12,7 @@ private class LeadRoutingServiceTest {
     @IsTest
     static void matchesAccountBeforeRulesAndFlagsOnlyRepeatedEmails() {
         insert new Account(Name = 'Microsoft');
-        insert rule('USA', UserInfo.getUserId());
+        insert rule('United States', UserInfo.getUserId());
         Lead existing = new Lead(
             LastName = 'John',
             Company = 'Microsoft',
@@ -20,11 +20,19 @@ private class LeadRoutingServiceTest {
         );
         insert existing;
         List<Lead> incoming = new List<Lead>{
-            new Lead(Company = 'MICROSOFT', Country = 'USA', Email = 'JOHN@example.com'),
-            new Lead(Company = 'Microsoft', Country = 'USA', Email = 'second@example.com'),
-            new Lead(Company = 'Microsoft', Country = 'USA', Email = 'Second@example.com'),
-            new Lead(Company = 'Microsoft', Country = 'USA'),
-            new Lead(Company = 'Microsoft', Country = 'USA')
+            new Lead(Company = 'MICROSOFT', Country = 'United States', Email = 'JOHN@example.com'),
+            new Lead(
+                Company = 'Microsoft',
+                Country = 'United States',
+                Email = 'second@example.com'
+            ),
+            new Lead(
+                Company = 'Microsoft',
+                Country = 'United States',
+                Email = 'Second@example.com'
+            ),
+            new Lead(Company = 'Microsoft', Country = 'United States'),
+            new Lead(Company = 'Microsoft', Country = 'United States')
         };
         // Exercise email handling independently of any org-level blocking duplicate rules.
         LeadRoutingService.assignLeads(incoming);
@@ -57,35 +65,35 @@ private class LeadRoutingServiceTest {
         System.runAs(new User(Id = UserInfo.getUserId())) {
             insert rep;
         }
-        Routing_Rule__c first = rule('USA', rep.Id);
-        Routing_Rule__c second = rule('USA', UserInfo.getUserId());
+        Routing_Rule__c first = rule('United States', rep.Id);
+        Routing_Rule__c second = rule('United States', UserInfo.getUserId());
         second.Last_Assigned__c = System.now();
-        insert new List<Routing_Rule__c>{ first, second, rule('UK', rep.Id) };
+        insert new List<Routing_Rule__c>{ first, second, rule('United Kingdom', rep.Id) };
         List<Lead> batch = new List<Lead>{
-            new Lead(Company = 'Google', Country = 'usa'),
-            new Lead(Company = 'Barclays', Country = 'UK'),
-            new Lead(Company = 'Oracle', Country = 'USA'),
-            new Lead(Company = 'Apple', Country = 'USA')
+            new Lead(Company = 'Google', Country = 'united states'),
+            new Lead(Company = 'Barclays', Country = 'United Kingdom'),
+            new Lead(Company = 'Oracle', Country = 'United States'),
+            new Lead(Company = 'Apple', Country = 'United States')
         };
         LeadRoutingService.assignLeads(batch);
         Assert.areEqual(rep.Id, batch[0].OwnerId);
         Assert.areEqual(rep.Id, batch[1].OwnerId);
         Assert.areEqual(UserInfo.getUserId(), batch[2].OwnerId);
         Assert.areEqual(rep.Id, batch[3].OwnerId);
-        Lead another = new Lead(Company = 'New', Country = 'USA');
+        Lead another = new Lead(Company = 'New', Country = 'United States');
         LeadRoutingService.assignLeads(new List<Lead>{ another });
         Assert.areEqual(UserInfo.getUserId(), another.OwnerId);
     }
 
     @IsTest
     static void retriesQueuedLeadWhenRuleBecomesActive() {
-        Routing_Rule__c inactive = rule('UK', UserInfo.getUserId());
+        Routing_Rule__c inactive = rule('United Kingdom', UserInfo.getUserId());
         inactive.Active__c = false;
         insert inactive;
         Lead prospect = new Lead(
             LastName = 'Sarah',
             Company = 'Barclays',
-            Country = 'UK',
+            Country = 'United Kingdom',
             Email = 'sarah@example.com'
         );
         insert prospect;
@@ -113,7 +121,7 @@ private class LeadRoutingServiceTest {
 
     @IsTest
     static void insertsTwoHundredWithConstantQueriesAndWrites() {
-        insert rule('USA', UserInfo.getUserId());
+        insert rule('United States', UserInfo.getUserId());
         List<Lead> batch = new List<Lead>();
         for (Integer i = 0; i < 200; i++) {
             batch.add(
@@ -121,7 +129,7 @@ private class LeadRoutingServiceTest {
                     LastName = 'Contact ' + i,
                     Company = 'Company ' + i,
                     Email = 'contact' + i + '@example.com',
-                    Country = 'USA'
+                    Country = 'United States'
                 )
             );
         }

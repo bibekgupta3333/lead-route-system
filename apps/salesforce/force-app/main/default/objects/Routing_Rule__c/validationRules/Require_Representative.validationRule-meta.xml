@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Representative</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Representative__c)</errorConditionFormula>
+    <errorDisplayField>Representative__c</errorDisplayField>
+    <errorMessage>Choose a representative for this routing rule.</errorMessage>
+</ValidationRule>

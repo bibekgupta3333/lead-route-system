@@ -8,3 +8,4 @@
 - Added an Express 5 intake API, durable PostgreSQL queue, Salesforce delivery worker, Docker Compose and isolated traffic benchmark.
 
 - Split the API, worker and Salesforce app into workspaces. Shared intake code and migrations now live in `packages/intake`.
+- Deployed the dashboard tab, enforced representative selection with a validation rule and fixed user and queue owner names. Updated fixtures for country picklists.

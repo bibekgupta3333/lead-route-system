@@ -15,7 +15,7 @@ const key = randomUUID()
 const send = () => fetch(base + '/v1/leads', {
   method: 'POST',
   headers: {authorization, 'Idempotency-Key': key, 'Content-Type':'application/json'},
-  body: JSON.stringify({lastName:'Patel', company:'Example', country:'USA', email:'patel@example.com'})
+  body: JSON.stringify({lastName:'Patel', company:'Example', country:'United States', email:'patel@example.com'})
 })
 const first = await send()
 if (first.status !== 202) throw Error(await first.text())

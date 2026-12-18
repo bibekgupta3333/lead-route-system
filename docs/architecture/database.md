@@ -9,7 +9,7 @@
 
 Lead ownership points to a user or the Default Sales queue. Salesforce manages queue membership through Setup. No separate assignment history is stored.
 
-Country and representative are required on each rule. Use consistent country text such as USA and UK. Country aliases are distinct. Enable each rule explicitly. Avoid duplicate country/user pairs because each row receives a turn. Last Assigned is a logical ordering value and can advance ahead of wall time.
+Country and representative are required on each rule. Use consistent country text such as United States and United Kingdom. Country aliases are distinct. Enable each rule explicitly. Avoid duplicate country/user pairs because each row receives a turn. Last Assigned is a logical ordering value and can advance ahead of wall time.
 
 ## Inspect the demo in Developer Console
 

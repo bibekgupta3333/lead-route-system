@@ -10,6 +10,11 @@
         <field>Routing_Rule__c.Last_Assigned__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Routing_Rule__c.Representative__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <label>LeadRoute Admin</label>
     <objectPermissions>
         <allowCreate>true</allowCreate>

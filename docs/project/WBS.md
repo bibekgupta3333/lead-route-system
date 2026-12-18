@@ -4,7 +4,7 @@ Checked items describe implemented source or completed local work. Org verificat
 
 ## Day 1 · Salesforce fundamentals
 
-- [ ] Register and connect a Developer Edition org.
+- [x] Register and connect a Developer Edition org.
 - [ ] Install the recommended VS Code extensions and verify the bundled CLI login.
 - [ ] Run the seed script and inspect the sample account, leads and representative.
 - [x] Implement the before-insert trigger and account matching.
@@ -20,8 +20,9 @@ Checked items describe implemented source or completed local work. Org verificat
 
 - [x] Build the dashboard and run local model tests.
 - [x] Write Apex service and controller tests.
-- [ ] Deploy with local Apex tests, inspect coverage and run the 200-lead rollback exercise.
-- [ ] Activate the dashboard, confirm outcomes and verify the Canada retry.
+- [x] Deploy with local Apex tests, inspect coverage and run the 200-lead rollback exercise.
+- [x] Deploy the dashboard tab and verify all five outcomes in a rolled-back transaction.
+- [ ] Confirm the dashboard visually and verify the Canada retry with persistent demo records.
 
 ## External intake
 

@@ -21,7 +21,15 @@ public with sharing class LeadRoutingController {
         }
 
         List<Lead> recent = [
-            SELECT Id, Company, Owner.Name, Routing_Status__c
+            SELECT
+                Id,
+                Company,
+                OwnerId,
+                Routing_Status__c,
+                TYPEOF Owner
+                    WHEN User THEN Name
+                    WHEN Group THEN Name
+                END
             FROM Lead
             WITH USER_MODE
             ORDER BY CreatedDate DESC, Id DESC

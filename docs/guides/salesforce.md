@@ -15,8 +15,8 @@ npx sf org assign permset --name LeadRoute_Admin --target-org leadroute
 npx sf org open --target-org leadroute
 ```
 
-3. In Setup → Queues, edit **Default Sales** and add yourself. In Lightning App Builder, create an App Page, drag **LeadRoute Dashboard** onto it, save, activate and add it to the Sales app navigation.
-4. Use a clean org with free-text countries. Existing duplicate blocking, Lead assignment rules or record-triggered flows can reject or reassign sample leads. Inspect these settings if the demo differs.
+3. In Setup → Queues, edit **Default Sales** and add yourself. Open **App Launcher → LeadRoute Dashboard**. The deployed Lightning tab is visible with the dashboard permission set.
+4. Use a clean org. When country picklists are enabled, use the configured country integration values on both leads and rules. Existing duplicate blocking, Lead assignment rules or record-triggered flows can reject or reassign sample leads. Inspect these settings if the demo differs.
 
 ## Run the lab
 
@@ -31,12 +31,12 @@ The bulk script inserts 200 leads, logs the query count, checks ownership and ro
 | Lead  | Company       | Expected result                                            |
 | ----- | ------------- | ---------------------------------------------------------- |
 | John  | Microsoft     | Matched to account owner                                   |
-| David | Google        | Routed by USA rule                                         |
-| Sarah | Barclays      | Routed by UK rule                                          |
+| David | Google        | Routed by United States rule                               |
+| Sarah | Barclays      | Routed by United Kingdom rule                              |
 | James | Microsoft     | Duplicate of John's email, still assigned to account owner |
 | Alex  | Unmapped Demo | Queued in Default Sales                                    |
 
-With no other leads, expect **5 total, 3 assigned and 1 duplicate**. The remaining record is queued. The seed uses the signed-in user for both countries. To see rotation, add a second active USA rule for a different eligible user in **App Launcher → Routing Rules** and insert two leads with new companies and distinct emails.
+With no other leads, expect **5 total, 3 assigned and 1 duplicate**. The remaining record is queued. The seed uses the signed-in user for both countries. To see rotation, add a second active United States rule for a different eligible user in **App Launcher → Routing Rules** and insert two leads with new companies and distinct emails.
 
 For the asynchronous exercise, add an active Canada rule for yourself, then run the command below. Check Setup → Apex Jobs, refresh and verify Alex changed to Routed.
 
