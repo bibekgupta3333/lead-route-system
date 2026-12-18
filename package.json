@@ -26,7 +26,7 @@
     "bench": "docker compose run --build --rm verify npm run bench -w @leadroute/tests"
   },
   "devDependencies": {
-    "@lwc/compiler": "^8.28.2",
+    "@lwc/compiler": "^9.7.2",
     "@salesforce/cli": "^2.163.1",
     "fast-xml-parser": "^5.12.1",
     "prettier": "^3.10.3",
