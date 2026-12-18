@@ -2,6 +2,30 @@
 
 LeadRoute accepts inquiries through an Express 5 API or directly in Salesforce. PostgreSQL buffers API submissions. A TypeScript worker delivers them to Salesforce, where one Apex trigger owns account matching, rotation and queue fallback. A Lightning dashboard shows the results.
 
+## Dashboard
+
+Select a count to filter the assignments, then select a lead's name to open its Salesforce record. These screenshots use the [five demo leads](docs/guides/salesforce.md). The owner's name is masked as **Demo Rep**.
+
+![LeadRoute dashboard showing five leads, including three assigned, one duplicate and one queued](docs/screenshots/dashboard.png)
+
+<details>
+<summary>Review a duplicate email</summary>
+
+James and John both work at Microsoft. James appears under **Duplicates** because he used John's email address. He still has an owner.
+
+![Duplicates filter showing James at Microsoft assigned to Demo Rep](docs/screenshots/duplicate-review.png)
+
+</details>
+
+<details>
+<summary>Find a queued lead on mobile</summary>
+
+Alex has no matching account or country rule. Select **Queued** to find the inquiry in Default Sales.
+
+<img src="docs/screenshots/mobile-queue.png" width="358" alt="Mobile dashboard showing Alex in the Default Sales queue">
+
+</details>
+
 ## Repository map
 
 | Directory                          | Responsibility                                              |
