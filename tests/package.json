@@ -1,0 +1,23 @@
+{
+  "name": "@leadroute/tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "test": "node --test dist/integration/*.test.js",
+    "bench": "node dist/load/intake.bench.js"
+  },
+  "dependencies": {
+    "@leadroute/api": "*",
+    "@leadroute/worker": "*",
+    "@leadroute/intake": "*",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3",
+    "@types/pg": "^8.23.1",
+    "supertest": "^7.1.4",
+    "@types/supertest": "^6.0.3"
+  }
+}

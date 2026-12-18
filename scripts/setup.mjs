@@ -15,5 +15,5 @@ SF_ACCESS_TOKEN=
   console.log('Created private .env for local Compose');
 } catch (error) {
   if (error.code !== 'EEXIST') throw error;
-  console.log('Existing .env preserved. Check required values in docs/intake.md.');
+  console.log('Existing .env preserved. Check required values in docs/guides/intake.md.');
 }

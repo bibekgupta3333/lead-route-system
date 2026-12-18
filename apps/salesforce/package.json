@@ -1,0 +1,10 @@
+{
+  "name": "@leadroute/salesforce",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p dashboard",
+    "test": "node --test dashboard/test/*.test.mjs",
+    "validate": "node validate.mjs"
+  }
+}

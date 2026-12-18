@@ -6,3 +6,5 @@
 - Added the TypeScript Lightning dashboard, admin and viewer permissions, demo records and bulk checks.
 - Added workspace tooling, GitHub checks, setup instructions and a three-day exercise plan.
 - Added an Express 5 intake API, durable PostgreSQL queue, Salesforce delivery worker, Docker Compose and isolated traffic benchmark.
+
+- Split the API, worker and Salesforce app into workspaces. Shared intake code and migrations now live in `packages/intake`.

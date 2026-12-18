@@ -6,6 +6,6 @@ node_modules/
 *.log
 .DS_Store
 coverage/
-force-app/main/default/lwc/leadDashboard/*.js
+apps/salesforce/force-app/main/default/lwc/leadDashboard/*.js
 
-packages/api/dist/
+dist/

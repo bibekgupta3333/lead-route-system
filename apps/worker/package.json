@@ -1,0 +1,22 @@
+{
+  "name": "@leadroute/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node --enable-source-maps dist/src/worker.js",
+    "test": "node --test dist/test/*.test.js"
+  },
+  "exports": {
+    "./delivery": "./dist/src/delivery.js",
+    "./salesforce": "./dist/src/salesforce.js"
+  },
+  "dependencies": {
+    "@leadroute/intake": "*",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

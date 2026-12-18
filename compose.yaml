@@ -1,7 +1,9 @@
 name: leadroute
 x-db-url: &db-url postgres://leadroute:${POSTGRES_PASSWORD:?Run npm run setup}@db:5432/leadroute
 x-service: &service
-  build: .
+  build:
+    context: .
+    dockerfile: infra/docker/Dockerfile
   init: true
   read_only: true
   restart: unless-stopped
@@ -31,7 +33,7 @@ services:
     environment:
       PGPASSWORD: ${POSTGRES_PASSWORD}
     volumes:
-      - ./packages/api/sql:/sql:ro
+      - ./packages/intake/migrations:/sql:ro
     command: ['psql', '-h', 'db', '-U', 'leadroute', '-v', 'ON_ERROR_STOP=1', '-f', '/sql/001.sql']
   api:
     <<: *service
@@ -54,7 +56,7 @@ services:
   worker:
     <<: *service
     profiles: [salesforce]
-    command: ['node', 'dist/src/worker.js']
+    command: ['node', 'apps/worker/dist/src/worker.js']
     environment:
       DATABASE_URL: *db-url
       SF_INSTANCE_URL: ${SF_INSTANCE_URL:-}
@@ -64,12 +66,13 @@ services:
     profiles: [test]
     build:
       context: .
+      dockerfile: infra/docker/Dockerfile
       target: build
     depends_on:
       db:
         condition: service_healthy
     environment:
       TEST_DATABASE_URL: *db-url
-    command: ['npm', 'test', '-w', '@leadroute/api']
+    command: ['npm', 'run', 'test:services']
 volumes:
   data:

@@ -3,21 +3,27 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "apps/*",
+    "packages/*",
+    "tests"
   ],
   "engines": {
     "node": "^24.18.0"
   },
   "scripts": {
-    "build": "tsc -p packages/dashboard && npm run build -w @leadroute/api",
-    "test": "npm run build && node --test packages/dashboard/test/*.test.mjs && npm test -w @leadroute/api",
-    "lint": "prettier --check . && node scripts/validate.mjs",
+    "build": "npm run build:services && npm run build -w @leadroute/salesforce",
+    "test": "npm run build && npm test --workspaces --if-present",
+    "lint": "prettier --check . && npm run validate -w @leadroute/salesforce",
     "format": "prettier --write .",
-    "check": "npm test && npm run lint && sf project convert source --root-dir force-app --output-dir .build/mdapi",
-    "deploy": "tsc -p packages/dashboard && sf project deploy start --source-dir force-app --test-level RunLocalTests --wait 20",
+    "check": "npm test && npm run lint && sf project convert source --root-dir apps/salesforce/force-app --output-dir .build/mdapi",
+    "deploy": "npm run build -w @leadroute/salesforce && sf project deploy start --source-dir apps/salesforce/force-app --test-level RunLocalTests --wait 20",
     "test:apex": "sf apex run test --test-level RunLocalTests --code-coverage --result-format human --wait 15",
     "start:api": "npm run build -w @leadroute/api && npm start -w @leadroute/api",
-    "setup": "node scripts/setup.mjs"
+    "setup": "node scripts/setup.mjs",
+    "build:services": "tsc -b",
+    "test:services": "npm test -w @leadroute/api -w @leadroute/worker -w @leadroute/tests",
+    "start:worker": "npm run build -w @leadroute/worker && npm start -w @leadroute/worker",
+    "bench": "docker compose run --build --rm verify npm run bench -w @leadroute/tests"
   },
   "devDependencies": {
     "@lwc/compiler": "^8.28.2",

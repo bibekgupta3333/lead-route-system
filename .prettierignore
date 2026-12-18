@@ -2,6 +2,6 @@
 .sf/
 .sfdx/
 package-lock.json
-force-app/main/default/lwc/leadDashboard/*.js
+apps/salesforce/force-app/main/default/lwc/leadDashboard/*.js
 
-packages/api/dist/
+dist/
